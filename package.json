@@ -1,0 +1,17 @@
+{
+  "name": "codealpha-task4-realtime-communication",
+  "version": "1.0.0",
+  "description": "CodeAlpha Task 4 - Real-Time Communication App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "nodemon server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2",
+    "socket.io": "^4.8.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.9"
+  }
+}

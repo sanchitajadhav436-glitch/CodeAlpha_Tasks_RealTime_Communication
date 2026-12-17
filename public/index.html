@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ConnectRoom | Real-Time Communication</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">◉ ConnectRoom</div>
+    <div class="top-actions"><span id="roomLabel">Not connected</span><span class="live-dot"></span></div>
+  </header>
+
+  <main>
+    <section id="joinScreen" class="join-screen">
+      <div class="join-card">
+        <div class="logo">◉</div>
+        <h1>Meet, share & create</h1>
+        <p>Start a real-time meeting with your team.</p>
+        <form id="joinForm">
+          <label for="username">Your name</label>
+          <input id="username" placeholder="Enter your name" maxlength="30" required>
+          <label for="room">Room ID</label>
+          <input id="room" placeholder="Example: team-meeting" maxlength="40" required>
+          <button class="primary full" type="submit">Join meeting</button>
+        </form>
+        <small>Tip: Open this page in another browser window and join the same room to test.</small>
+      </div>
+    </section>
+
+    <section id="meeting" class="meeting hidden">
+      <div class="meeting-heading">
+        <div><h1>Meeting room</h1><p>Connect with people in real time.</p></div>
+        <span id="participantCount" class="count">0 participants</span>
+      </div>
+      <div class="workspace">
+        <section class="main-panel">
+          <div id="videoGrid" class="video-grid">
+            <div class="video-tile local-tile">
+              <video id="localVideo" autoplay muted playsinline></video>
+              <span class="video-name">You</span>
+            </div>
+          </div>
+          <div class="toolbar">
+            <button id="micBtn" class="tool">🎙️ Mute</button>
+            <button id="cameraBtn" class="tool">📷 Camera off</button>
+            <button id="screenBtn" class="tool">🖥️ Share screen</button>
+            <button id="fileBtn" class="tool">📎 Share file</button>
+            <button id="leaveBtn" class="danger">Leave</button>
+            <input id="fileInput" type="file" hidden>
+          </div>
+          <div class="collab-grid">
+            <section class="panel">
+              <div class="panel-title"><h2>Shared whiteboard</h2><button id="clearBoard" class="small-btn">Clear</button></div>
+              <canvas id="board" width="900" height="420"></canvas>
+              <p class="hint">Draw with your mouse or touch. Your strokes appear for everyone in this room.</p>
+            </section>
+            <section class="panel chat-panel">
+              <h2>Room chat</h2>
+              <div id="messages" class="messages"></div>
+              <form id="chatForm" class="chat-form">
+                <input id="chatInput" placeholder="Write a message..." maxlength="500">
+                <button class="primary" type="submit">Send</button>
+              </form>
+            </section>
+          </div>
+          <div id="notice" class="notice" role="status"></div>
+        </section>
+      </div>
+    </section>
+  </main>
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
