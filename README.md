@@ -47,6 +47,5 @@ ConnectRoom is a Full Stack Real-Time Communication App developed using HTML, CS
 
 - Internship: CodeAlpha
 - Domain: Full Stack Development
-- Task: Task 4 – Real-Time Communication App
 - Developer: Sanchita Jadhav
 
